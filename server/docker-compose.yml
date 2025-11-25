@@ -23,11 +23,11 @@ services:
   pg:
     image: bitnami/postgresql:latest
     ports:
-      - "5432:5432"
+      - "5433:5432"
     environment:
-      - POSTGRES_USER=docker
-      - POSTGRES_PASSWORD=docker
-      - POSTGRES_DB=upload
+      - POSTGRESQL_USERNAME=docker
+      - POSTGRESQL_PASSWORD=docker
+      - POSTGRESQL_DATABASE=brev-ly
     volumes:
       - "postgres_volume:/bitnami/postgresql"
       - "./docker:/docker-entrypoint-initdb.d"
