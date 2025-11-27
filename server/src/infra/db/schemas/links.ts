@@ -10,3 +10,5 @@ export const links = pgTable('links', {
   visitsCount: integer('visits_count').default(0).notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
 })
+
+export type Link = typeof links.$inferSelect
