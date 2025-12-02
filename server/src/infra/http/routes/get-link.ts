@@ -11,13 +11,14 @@ export const getLinkRoute: FastifyPluginAsyncZod = async server => {
       schema: {
         summary: 'Get original URL',
         description:
-          'Returns the original URL associated with the short URL and increments visit count',
+          'Returns the original URL and link information associated with the short URL',
         tags: ['links'],
         params: z.object({
           shortUrl: z.string().min(1),
         }),
         response: {
           200: z.object({
+            id: z.string(),
             originalUrl: z.string(),
           }),
           404: z.object({
@@ -34,6 +35,7 @@ export const getLinkRoute: FastifyPluginAsyncZod = async server => {
       if (isRight(result)) {
         const link = unwrapEither(result)
         return reply.status(200).send({
+          id: link.id,
           originalUrl: link.originalUrl,
         })
       }
