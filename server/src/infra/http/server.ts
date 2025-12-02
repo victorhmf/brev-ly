@@ -10,6 +10,8 @@ import {
 } from 'fastify-type-provider-zod'
 import { createLinkRoute } from './routes/create-link'
 import { deleteLinkRoute } from './routes/delete-link'
+import { exportLinksRoute } from './routes/export-links'
+import { getLinkRoute } from './routes/get-link'
 import { listLinksRoute } from './routes/list-links'
 
 const server = fastify()
@@ -17,9 +19,8 @@ const server = fastify()
 server.setValidatorCompiler(validatorCompiler)
 server.setSerializerCompiler(serializerCompiler)
 
-server.setErrorHandler((error, request, reply) => {
+server.setErrorHandler((error, _request, reply) => {
   if (hasZodFastifySchemaValidationErrors(error)) {
-    console.log(error.validation)
     return reply.status(400).send({
       message: 'Validation error',
       issues: error.validation,
@@ -55,6 +56,8 @@ server.register(fastifySwaggerUi, {
 server.register(createLinkRoute)
 server.register(listLinksRoute)
 server.register(deleteLinkRoute)
+server.register(getLinkRoute)
+server.register(exportLinksRoute)
 
 server.listen({ port: 3333 }, (err, address) => {
   if (err) {
