@@ -10,7 +10,7 @@ class DeleteLinkUseCase {
     id,
   }: {
     id: string
-  }): Promise<Either<RecordNotFoundError, void>> {
+  }): Promise<Either<RecordNotFoundError, boolean>> {
     // Check if link exists
     const existingLink = await db
       .select()
@@ -24,7 +24,7 @@ class DeleteLinkUseCase {
 
     await db.delete(links).where(eq(links.id, id))
 
-    return makeRight(undefined)
+    return makeRight(true)
   }
 }
 
