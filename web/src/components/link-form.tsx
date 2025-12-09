@@ -1,4 +1,5 @@
-import { InputField } from './input-field'
+import { Button } from '../shared/button'
+import { Input } from '../shared/input'
 
 export function LinkForm() {
   return (
@@ -7,24 +8,16 @@ export function LinkForm() {
         Novo link
       </h2>
       <div className="w-full flex flex-col gap-4">
-        <InputField
+        <Input
           id="original-link"
           label="Link Original"
           placeholder="www.exemplo.com.br"
         />
-        <InputField
-          id="short-link"
-          label="Link Encurtado"
-          placeholder="brev.ly/"
-        />
+        <Input id="short-link" label="Link Encurtado" placeholder="brev.ly/" />
       </div>
-      <button
-        type="submit"
-        className="w-full text-white text-md font-semibold bg-blue-base disabled:opacity-50 px-4 py-2 rounded-lg h-12 cursor-pointer"
-        disabled
-      >
+      <Button type="submit" variant="primary" className="w-full">
         Salvar Link
-      </button>
+      </Button>
     </form>
   )
 }
