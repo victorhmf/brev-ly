@@ -1,4 +1,8 @@
-# Funcionalidades e Regras
+# Descrição e Requisitos
+
+Nesse projeto back-end, será desenvolvido uma API para gerenciar o encurtamento de URL’s.
+
+## Funcionalidades e Regras
 
 - [x]  Deve ser possível criar um link
     - [x]  Não deve ser possível criar um link com URL encurtada mal formatada

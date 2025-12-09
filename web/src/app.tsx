@@ -1,7 +1,14 @@
+import { Route, Routes } from 'react-router-dom'
+import { Home } from './pages/home'
+import { NotFound } from './pages/not-found'
+import { RedirectLink } from './pages/redirect-link'
+
 export function App() {
   return (
-    <div className="bg-red-500">
-      <h1>Brev.ly</h1>
-    </div>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/:short-url" element={<RedirectLink />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   )
 }
