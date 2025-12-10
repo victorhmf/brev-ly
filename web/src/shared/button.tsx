@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react'
+import { twMerge } from 'tailwind-merge'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary'
@@ -13,7 +14,7 @@ export function Button({
   ...buttonProps
 }: ButtonProps) {
   const baseClasses =
-    'flex items-center justify-center px-4 py-2 rounded-lg h-12 text-md font-semibold cursor-pointer transition-colors disabled:opacity-50'
+    'flex items-center justify-center px-5 py-0 rounded-lg h-12 text-md font-semibold cursor-pointer transition-colors disabled:opacity-50'
 
   const variantClasses = {
     primary: 'text-white bg-blue-base hover:bg-blue-dark disabled:bg-blue-base',
@@ -23,7 +24,7 @@ export function Button({
 
   return (
     <button
-      className={`${baseClasses} ${variantClasses[variant]} ${className}`}
+      className={twMerge(baseClasses, variantClasses[variant], className)}
       disabled={disabled}
       {...buttonProps}
     >
