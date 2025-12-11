@@ -31,8 +31,8 @@ export function Input({ id, label, error, ...inputProps }: InputProps) {
         {...inputProps}
       />
       {error && (
-        <div className="flex gap-2 items-center">
-          <WarningIcon size={16} className="text-danger" />
+        <div className="flex gap-2 items-start">
+          <WarningIcon size={16} className="text-danger shrink-0" />
           <span className="text-sm text-gray-500">{error}</span>
         </div>
       )}
