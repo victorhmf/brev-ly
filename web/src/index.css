@@ -25,30 +25,48 @@
     font-size: 10px;
     line-height: 14px;
     text-transform: uppercase;
-    /* font-weight: 400; */
   }
 
   .text-sm {
     font-size: 12px;
     line-height: 14px;
-    /* font-weight: 400, 600; */
   }
 
   .text-md {
     font-size: 14px;
     line-height: 18px;
-    /* font-weight: 400, 600; */
   }
 
   .text-lg {
     font-size: 18px;
     line-height: 24px;
-    /* font-weight: bold; */
   }
 
   .text-xl {
     font-size: 24px;
     line-height: 32px;
-    /* font-weight: bold; */
+  }
+}
+
+/* LinksList scrollbar - scoped to this component */
+
+.links-list-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.links-list-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.links-list-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-blue-base);
+  border-radius: 4px;
+}
+
+/* Firefox only - Chrome ignores this when webkit is supported */
+@-moz-document url-prefix() {
+  .links-list-scrollbar {
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-blue-base) transparent;
   }
 }

@@ -26,7 +26,7 @@ export function LinksListItem({ link }: LinksListItemProps) {
         <span className="text-sm text-gray-500">
           {link.visitsCount} acessos
         </span>
-        <div className="flex gap-2">
+        <div className="flex gap-2 mr-1.5">
           <Button variant="secondary" className="p-0 w-[32px] h-[32px]">
             <CopyIcon size={16} />
           </Button>

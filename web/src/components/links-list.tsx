@@ -28,7 +28,7 @@ export function LinksList({ links }: LinksListProps) {
           <span className="text-sm text-gray-500">Baixar CSV</span>
         </Button>
       </div>
-      <div className="w-full min-h-[118px] flex flex-col border-t border-gray-200 overflow-y-auto">
+      <div className="w-full min-h-[118px] flex flex-col border-t border-gray-200 overflow-y-auto links-list-scrollbar">
         {!links.length && (
           <div className="w-full flex-1 flex flex-col items-center justify-center gap-3">
             <LinkIcon size={32} className="text-gray-400" />

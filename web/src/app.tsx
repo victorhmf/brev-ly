@@ -8,7 +8,7 @@ export function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/:short-url" element={<RedirectLink />} />
-      <Route path="*" element={<NotFound />} />
+      <Route path="/not-found" element={<NotFound />} />
     </Routes>
   )
 }
