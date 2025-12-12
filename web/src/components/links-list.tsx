@@ -1,14 +1,7 @@
 import { DownloadSimpleIcon, LinkIcon } from '@phosphor-icons/react'
+import type { Link } from '../lib/api'
 import { Button } from '../shared/button'
 import { LinksListItem } from './links-list-item'
-
-export interface Link {
-  id: string
-  originalUrl: string
-  shortUrl: string
-  visitsCount: number
-  createdAt: string
-}
 
 interface LinksListProps {
   links: Link[]

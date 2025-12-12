@@ -1,6 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
+import { toast } from 'sonner'
 import { z } from 'zod'
+import { ApiError, useCreateLink } from '../lib/api'
 import { Button } from '../shared/button'
 import { Input } from '../shared/input'
 
@@ -21,18 +23,57 @@ const linkFormSchema = z.object({
 type LinkFormData = z.infer<typeof linkFormSchema>
 
 export function LinkForm() {
+  const createLink = useCreateLink()
   const {
     register,
     handleSubmit,
     formState: { errors },
+    reset,
   } = useForm<LinkFormData>({
     resolver: zodResolver(linkFormSchema),
     mode: 'onBlur',
   })
 
-  const onSubmit = (data: LinkFormData) => {
-    console.log(data)
-    // TODO: Implement form submission
+  const getErrorMessage = (error: ApiError): string => {
+    // Handle conflict (duplicate short URL)
+    if (error.status === 409) {
+      return 'Essa URL encurtada já existe.'
+    }
+
+    // Handle validation errors with specific field messages
+    if (error.data.issues && error.data.issues.length > 0) {
+      return error.data.issues.map(issue => issue.message).join('\n')
+    }
+
+    // Handle other API errors
+    if (error.data.message) {
+      return error.data.message
+    }
+
+    // Fallback for unknown errors
+    return 'Erro ao criar link. Tente novamente.'
+  }
+
+  const onSubmit = async (data: LinkFormData) => {
+    try {
+      await createLink.mutateAsync({
+        originalUrl: data.originalLink,
+        shortUrl: data.shortLink,
+      })
+      reset()
+      toast.success('Link criado com sucesso!')
+    } catch (error) {
+      if (error instanceof ApiError) {
+        const errorMessage = getErrorMessage(error)
+        toast.error('Erro no cadastro', {
+          description: errorMessage,
+        })
+      } else {
+        toast.error('Erro inesperado', {
+          description: 'Não foi possível criar o link. Tente novamente.',
+        })
+      }
+    }
   }
 
   return (
@@ -59,8 +100,13 @@ export function LinkForm() {
           error={errors.shortLink?.message}
         />
       </div>
-      <Button type="submit" variant="primary" className="w-full">
-        Salvar Link
+      <Button
+        type="submit"
+        variant="primary"
+        className="w-full"
+        disabled={createLink.isPending}
+      >
+        {createLink.isPending ? 'Salvando...' : 'Salvar Link'}
       </Button>
     </form>
   )
