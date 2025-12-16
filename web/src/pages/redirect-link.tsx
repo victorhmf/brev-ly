@@ -1,20 +1,24 @@
 import { useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { useLink } from '../lib/api'
 import { MessageCard } from '../shared/message-card'
 
 export function RedirectLink() {
   const { 'short-url': shortUrl } = useParams<{ 'short-url': string }>()
-  const originalUrl = 'https://www.google.com'
   const navigate = useNavigate()
+  const { data: link, isError } = useLink(shortUrl ?? '')
 
   useEffect(() => {
-    setTimeout(() => {
-      navigate('/not-found')
-    }, 3000)
-  }, [navigate])
+    if (!shortUrl || isError) {
+      navigate('/not-found', { replace: true })
+      return
+    }
 
-  // TODO: Fetch the original URL using the shortCode and redirect
-  // For now, just display the short code
+    if (link) {
+      window.location.href = link.originalUrl
+    }
+  }, [link, isError, navigate, shortUrl])
+
   return (
     <MessageCard
       imgSrc="/assets/logo-icon.svg"
@@ -29,7 +33,7 @@ export function RedirectLink() {
         </>
       }
       linkText="Acesse aqui"
-      linkHref={originalUrl}
+      linkHref={link?.originalUrl || '#'}
     />
   )
 }

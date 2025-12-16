@@ -15,7 +15,7 @@ export function NotFound() {
         </>
       }
       linkText="brev.ly."
-      linkHref="#"
+      linkHref="/"
     />
   )
 }

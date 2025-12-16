@@ -24,11 +24,6 @@ export const linksRequests = {
       method: 'DELETE',
     }),
 
-  incrementVisits: (id: string): Promise<Link> =>
-    request<Link>(`/links/${id}/visits`, {
-      method: 'PATCH',
-    }),
-
   export: (): Promise<ExportLinksResponse> =>
     request<ExportLinksResponse>('/links/export', {
       method: 'POST',

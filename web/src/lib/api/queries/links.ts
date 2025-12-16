@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { linksRequests } from '../requests/links'
-import type { CreateLinkRequest, CreateLinkResponse, Link } from '../types'
+import type { CreateLinkRequest, CreateLinkResponse } from '../types'
 
 export const linkQueryKeys = {
   all: ['links'] as const,
@@ -41,17 +41,6 @@ export function useDeleteLink() {
 
   return useMutation<void, Error, string>({
     mutationFn: id => linksRequests.delete(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: linkQueryKeys.list() })
-    },
-  })
-}
-
-export function useIncrementVisits() {
-  const queryClient = useQueryClient()
-
-  return useMutation<Link, Error, string>({
-    mutationFn: id => linksRequests.incrementVisits(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: linkQueryKeys.list() })
     },
