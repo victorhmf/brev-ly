@@ -12,7 +12,6 @@ import { createLinkRoute } from './routes/create-link'
 import { deleteLinkRoute } from './routes/delete-link'
 import { exportLinksRoute } from './routes/export-links'
 import { getLinkRoute } from './routes/get-link'
-import { incrementVisitsRoute } from './routes/increment-visits'
 import { listLinksRoute } from './routes/list-links'
 
 const server = fastify()
@@ -37,6 +36,7 @@ server.setErrorHandler((error, _request, reply) => {
 
 server.register(fastifyCors, {
   origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
 })
 
 server.register(fastifySwagger, {
@@ -58,7 +58,6 @@ server.register(createLinkRoute)
 server.register(listLinksRoute)
 server.register(deleteLinkRoute)
 server.register(getLinkRoute)
-server.register(incrementVisitsRoute)
 server.register(exportLinksRoute)
 
 server.listen({ port: 3333 }, (err, address) => {

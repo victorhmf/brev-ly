@@ -7,29 +7,37 @@ import { makeLeft, makeRight } from '@/shared/either'
 import { RecordNotFoundError } from '../errors/record-not-found'
 
 class IncrementVisitsUseCase {
-  async execute({
-    id,
-  }: {
-    id: string
-  }): Promise<Either<RecordNotFoundError, Link>> {
-    // Check if link exists
-    const existingLink = await db
-      .select()
-      .from(links)
-      .where(eq(links.id, id))
-      .limit(1)
+  async execute(
+    input: { id: string } | { link: Link }
+  ): Promise<Either<RecordNotFoundError, Link>> {
+    const id = 'id' in input ? input.id : undefined
+    const link = 'link' in input ? input.link : undefined
+    // If link is provided, use it directly (more efficient)
+    // Otherwise, find link by id
+    const linkId = link?.id ?? id
 
-    if (existingLink.length === 0) {
+    if (!linkId) {
       return makeLeft(new RecordNotFoundError('Link not found'))
     }
 
-    // Increment visitsCount and return the updated link
+    if (!link) {
+      const existingLink = await db
+        .select()
+        .from(links)
+        .where(eq(links.id, linkId))
+        .limit(1)
+
+      if (existingLink.length === 0) {
+        return makeLeft(new RecordNotFoundError('Link not found'))
+      }
+    }
+
     const [updatedLink] = await db
       .update(links)
       .set({
         visitsCount: sql`${links.visitsCount} + 1`,
       })
-      .where(eq(links.id, id))
+      .where(eq(links.id, linkId))
       .returning()
 
     return makeRight(updatedLink)
