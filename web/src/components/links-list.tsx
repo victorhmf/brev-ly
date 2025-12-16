@@ -1,5 +1,6 @@
 import { DownloadSimpleIcon, LinkIcon } from '@phosphor-icons/react'
-import type { Link } from '../lib/api'
+import { toast } from 'sonner'
+import { type Link, useExportLinks } from '../lib/api'
 import { Button } from '../shared/button'
 import { LinksListItem } from './links-list-item'
 
@@ -8,6 +9,26 @@ interface LinksListProps {
 }
 
 export function LinksList({ links }: LinksListProps) {
+  const exportLinks = useExportLinks()
+
+  const handleExport = () => {
+    exportLinks.mutate(undefined, {
+      onSuccess: data => {
+        const link = document.createElement('a')
+        link.href = data.reportUrl
+        link.download = ''
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+      },
+      onError: () => {
+        toast.error('Erro ao gerar CSV', {
+          description: 'Não foi possível gerar o arquivo CSV. Tente novamente.',
+        })
+      },
+    })
+  }
+
   return (
     <div className="w-full min-w-[300px] lg:max-w-[580px] flex flex-col gap-4 bg-gray-100 rounded-lg p-6 lg:p-8 max-h-[calc(100dvh-430px)] lg:max-h-[calc(100dvh-180px)]">
       <div className="w-full flex items-center justify-between">
@@ -15,10 +36,13 @@ export function LinksList({ links }: LinksListProps) {
         <Button
           variant="secondary"
           className="w-[100px] gap-1 px-2 h-8 rounded-sm"
-          disabled
+          onClick={handleExport}
+          disabled={exportLinks.isPending || links.length === 0}
         >
           <DownloadSimpleIcon size={16} />
-          <span className="text-sm text-gray-500">Baixar CSV</span>
+          <span className="text-sm text-gray-500">
+            {exportLinks.isPending ? 'Gerando...' : 'Baixar CSV'}
+          </span>
         </Button>
       </div>
       <div className="w-full min-h-[118px] flex flex-col border-t border-gray-200 overflow-y-auto links-list-scrollbar">
