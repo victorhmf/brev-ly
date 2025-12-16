@@ -18,12 +18,17 @@ export async function request<T>(
   options?: RequestInit
 ): Promise<T> {
   const url = `${apiConfig.baseURL}${endpoint}`
+
+  // Only include Content-Type for requests with a body
+  const hasBody = options?.body !== undefined
+  const headers: HeadersInit = {
+    ...(hasBody ? apiConfig.headers : {}),
+    ...options?.headers,
+  }
+
   const config: RequestInit = {
     ...options,
-    headers: {
-      ...apiConfig.headers,
-      ...options?.headers,
-    },
+    headers,
   }
 
   const response = await fetch(url, config)

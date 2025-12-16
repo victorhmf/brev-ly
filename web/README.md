@@ -7,7 +7,7 @@ Nesse projeto front-end será desenvolvido uma aplicação React que, em conjunt
 - [x]  Deve ser possível criar um link
     - [x]  Não deve ser possível criar um link com encurtamento mal formatado
     - [x]  Não deve ser possível criar um link com encurtamento já existente
-- [ ]  Deve ser possível deletar um link
+- [x]  Deve ser possível deletar um link
 - [x]  Deve ser possível obter a URL original por meio do encurtamento
 - [x]  Deve ser possível listar todas as URL’s cadastradas
 - [x]  Deve ser possível incrementar a quantidade de acessos de um link
