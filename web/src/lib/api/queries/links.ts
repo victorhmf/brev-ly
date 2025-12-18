@@ -14,6 +14,7 @@ export function useLinks() {
   return useQuery({
     queryKey: linkQueryKeys.list(),
     queryFn: () => linksRequests.list(),
+    refetchOnWindowFocus: true,
   })
 }
 
